@@ -16,6 +16,10 @@ updates:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+    ignore:
+      # svelte-check supports TypeScript ^5 || ^6 only.
+      - dependency-name: typescript
+        versions: [">=7"]
   - package-ecosystem: cargo
     directory: /client/src-tauri
     schedule:
@@ -24,6 +28,15 @@ updates:
       cargo:
         patterns: ["*"]
         update-types: [minor, patch]
+    ignore:
+      # Must move together with Tauri's windows crates (tao, webview2-com),
+      # otherwise two incompatible windows-core versions end up in the build.
+      - dependency-name: windows
+        versions: [">=0.63"]
+      - dependency-name: windows-core
+        versions: [">=0.63"]
+      - dependency-name: wasapi
+        versions: [">=0.27"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
