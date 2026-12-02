@@ -36,6 +36,31 @@ jobs:
       - name: Installer rollback regression
         run: python3 ../scripts/test_installer.py
 
+  go-dependency-graph:
+    # GitHub's own Go graph only refreshes on Dependabot's schedule, so security
+    # alerts lagged behind go.mod. Submit the resolved module list on every push.
+    name: Dependency graph (Go)
+    if: github.event_name == 'push'
+    needs: server
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # required by the dependency submission API
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Submit snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 ../scripts/go_dependency_snapshot.py "$GITHUB_SHA" "$GITHUB_REF" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/snapshot.json"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/dependency-graph/snapshots" --input "$RUNNER_TEMP/snapshot.json" --jq .result
+
   client:
     name: Apps (TypeScript)
     runs-on: ubuntu-latest
