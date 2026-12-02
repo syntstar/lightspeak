@@ -43,8 +43,9 @@
               size={44}
               speaking={!!voice.speaking[v.userId] && !v.muted && !v.serverMuted}
             />
-            {#if v.deafened}<span class="st"><HeadphoneOff size={12} strokeWidth={2} /></span
-              >{:else if v.muted}<span class="st"><MicOff size={12} strokeWidth={2} /></span>{/if}
+            {#if v.deafened}<span class="st">
+                <HeadphoneOff size={12} strokeWidth={2} />
+              </span>{:else if v.muted}<span class="st"><MicOff size={12} strokeWidth={2} /></span>{/if}
           </button>
           {#if v.streaming}
             <button
@@ -55,8 +56,10 @@
               onclick={() =>
                 voice.stream.isWatching(v.userId)
                   ? voice.stream.open(v.userId)
-                  : void voice.stream.watch(v.userId)}>LIVE</button
+                  : void voice.stream.watch(v.userId)}
             >
+              LIVE
+            </button>
           {/if}
         </div>
       {/each}

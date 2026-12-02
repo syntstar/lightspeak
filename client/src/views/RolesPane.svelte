@@ -138,13 +138,17 @@
           <IconButton
             label={t("roles.moveUp", { name: r.name })}
             disabled={i === 0 || !canManageRole(me, roles[i - 1]!.position, 0)}
-            onclick={() => void move(r.id, 1)}><ArrowUp size={15} strokeWidth={1.75} /></IconButton
+            onclick={() => void move(r.id, 1)}
           >
+            <ArrowUp size={15} strokeWidth={1.75} />
+          </IconButton>
           <IconButton
             label={t("roles.moveDown", { name: r.name })}
             disabled={i === roles.length - 1}
-            onclick={() => void move(r.id, -1)}><ArrowDown size={15} strokeWidth={1.75} /></IconButton
+            onclick={() => void move(r.id, -1)}
           >
+            <ArrowDown size={15} strokeWidth={1.75} />
+          </IconButton>
         {/if}
       </div>
     {/each}
@@ -160,9 +164,9 @@
   </div>
   {#if has(me, P.manageRoles)}
     <div>
-      <Button {busy} onclick={() => void create()}
-        ><Plus size={14} strokeWidth={2} />{t("roles.create")}</Button
-      >
+      <Button {busy} onclick={() => void create()}>
+        <Plus size={14} strokeWidth={2} />{t("roles.create")}
+      </Button>
     </div>
   {/if}
 {:else}
@@ -172,9 +176,9 @@
   {#if !isEveryone}
     <form class="row-form" onsubmit={(e) => void rename(e)}>
       <TextField label={t("roles.name")} bind:value={name} maxlength={32} disabled={!editable} />
-      <Button type="submit" disabled={!editable || !name.trim() || name.trim() === role.name}
-        >{t("common.save")}</Button
-      >
+      <Button type="submit" disabled={!editable || !name.trim() || name.trim() === role.name}>
+        {t("common.save")}
+      </Button>
     </form>
   {:else}
     <p class="hint">{t("roles.everyoneExplain")}</p>

@@ -197,9 +197,9 @@
     <div class="row">
       <span class="two">
         {t("audio.autoThreshold")}
-        <small
-          >{t("audio.autoThresholdHint")}{#if a.vadAuto && testing}&nbsp;· {Math.round(meter.threshold)} dB{/if}</small
-        >
+        <small>
+          {t("audio.autoThresholdHint")}{#if a.vadAuto && testing}&nbsp;· {Math.round(meter.threshold)} dB{/if}
+        </small>
       </span>
       <Toggle label={t("audio.autoThreshold")} bind:checked={a.vadAuto} onchange={changed} />
     </div>

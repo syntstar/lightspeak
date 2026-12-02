@@ -354,9 +354,9 @@
         <p class="sub">
           {#if mode !== "login" && preview}
             {preview.space ? t("auth.inviteFor", { space: preview.space.name }) : t("auth.inviteGeneric")}
-            {#if preview.space}<span class="muted"
-                >· {tp("auth.inviteMembers", preview.space.memberCount)}</span
-              >{/if}
+            {#if preview.space}<span class="muted">
+                · {tp("auth.inviteMembers", preview.space.memberCount)}
+              </span>{/if}
           {:else}
             {t("auth.welcomeSub")}
           {/if}
@@ -464,9 +464,9 @@
         {#if mode === "register" && preview?.guest}
           <Button variant="plain" wide onclick={() => switchMode("guest")}>{t("auth.guestInstead")}</Button>
         {:else if mode === "guest"}
-          <Button variant="plain" wide onclick={() => switchMode("register")}
-            >{t("auth.registerInstead")}</Button
-          >
+          <Button variant="plain" wide onclick={() => switchMode("register")}>
+            {t("auth.registerInstead")}
+          </Button>
         {/if}
         <Button variant="plain" wide onclick={() => switchMode(mode === "login" ? "register" : "login")}>
           {mode === "login" ? t("auth.haveInvite") : t("auth.haveAccount")}

@@ -99,23 +99,23 @@
   </div>
   <div class="row">
     <span>{t("notifications.test")}</span>
-    <Button disabled={!prefs.toasts || !hasStore || permission === "denied"} onclick={test}
-      >{t("notifications.testSend")}</Button
-    >
+    <Button disabled={!prefs.toasts || !hasStore || permission === "denied"} onclick={test}>
+      {t("notifications.testSend")}
+    </Button>
   </div>
   {#if isWeb}
     <div class="row">
       <span class="two">
         {t("web.notifyPermission")}
-        <small
-          >{permission === "granted"
+        <small>
+          {permission === "granted"
             ? t("web.notifyGranted")
             : permission === "denied"
               ? t("web.notifyDenied")
               : permission === "unsupported"
                 ? t("web.notifyUnsupported")
-                : t("web.notifyAsk")}</small
-        >
+                : t("web.notifyAsk")}
+        </small>
       </span>
       {#if permission === "default"}
         <Button onclick={() => void allow()}>{t("web.notifyAllow")}</Button>

@@ -52,9 +52,15 @@
   <pre class="selectable"><code class="hl" use:fill={{ code, lang }}></code></pre>
   <div class="tools">
     {#if label}<span class="lang">{label}</span>{/if}
-    <button type="button" class="copy" aria-label={t("code.copy")} use:tooltip={t("code.copy")} onclick={copy}
-      ><Copy size={14} strokeWidth={1.75} /></button
+    <button
+      type="button"
+      class="copy"
+      aria-label={t("code.copy")}
+      use:tooltip={t("code.copy")}
+      onclick={copy}
     >
+      <Copy size={14} strokeWidth={1.75} />
+    </button>
   </div>
   {#if foldable}
     <button type="button" class="more" aria-expanded={expanded} onclick={() => (expanded = !expanded)}>

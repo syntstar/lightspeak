@@ -118,9 +118,9 @@
 <div class="group">
   <div class="row">
     <span>{t("app.name")}</span>
-    <span class="muted selectable"
-      >{t("settings.version", { version: app.info.version })}{app.info.dev ? " (dev)" : ""}</span
-    >
+    <span class="muted selectable">
+      {t("settings.version", { version: app.info.version })}{app.info.dev ? " (dev)" : ""}
+    </span>
   </div>
   {#if isWeb}
     <div class="row">
@@ -143,14 +143,17 @@
           variant="primary"
           busy={updater.status === "installing"}
           onclick={() => void updater.install()}
-          >{updater.status === "ready" ? t("about.updateRestart") : t("about.updateInstall")}</Button
         >
+          {updater.status === "ready" ? t("about.updateRestart") : t("about.updateInstall")}
+        </Button>
       {:else}
         <Button
           busy={updater.status === "checking"}
           disabled={!inTauri || (updater.status === "unavailable" && updater.error === "not_configured")}
-          onclick={() => void updater.check()}>{t("about.updateCheck")}</Button
+          onclick={() => void updater.check()}
         >
+          {t("about.updateCheck")}
+        </Button>
       {/if}
     </div>
   {/if}
@@ -203,8 +206,9 @@
       <Button
         disabled={!inTauri}
         onclick={() => void native.logsOpen().catch(() => toast(t("toast.error"), "error"))}
-        >{t("about.logsOpen")}</Button
       >
+        {t("about.logsOpen")}
+      </Button>
     </div>
     <div class="row">
       <span class="two">

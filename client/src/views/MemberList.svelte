@@ -46,9 +46,9 @@
     <span class="who">
       <span class="dn">
         {u.displayName}
-        {#if memberLabel(m.spaceId, m.userId, m.roleIds ?? [], !!m.serverAdmin)}<span class="role"
-            >{memberLabel(m.spaceId, m.userId, m.roleIds ?? [], !!m.serverAdmin)}</span
-          >{/if}
+        {#if memberLabel(m.spaceId, m.userId, m.roleIds ?? [], !!m.serverAdmin)}<span class="role">
+            {memberLabel(m.spaceId, m.userId, m.roleIds ?? [], !!m.serverAdmin)}
+          </span>{/if}
       </span>
       {#if !dim && m.userId !== app.me?.id && app.presences[m.userId]?.statusText}
         <span class="st">{app.presences[m.userId]?.statusText}</span>

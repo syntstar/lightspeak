@@ -188,9 +188,9 @@
     <div class="body">
       {#if !grouped}
         <div class="head">
-          <button type="button" class="author" onclick={userMenu} oncontextmenu={userMenu}
-            >{author.displayName}</button
-          >
+          <button type="button" class="author" onclick={userMenu} oncontextmenu={userMenu}>
+            {author.displayName}
+          </button>
           <time use:tooltip={formatDateTime(m.createdAt)}>{formatTime(m.createdAt)}</time>
           {#if m.pinned}<Pin size={12} strokeWidth={2} />{/if}
         </div>
@@ -201,8 +201,8 @@
               class="edited"
               use:tooltip={formatDateTime(m.editedAt)}
             >
-              {t("chat.edited")}</span
-            >{/if}
+              {t("chat.edited")}
+            </span>{/if}
         </div>
       {/if}
       {#if m.attachments.length}
@@ -233,8 +233,9 @@
                       class="show"
                       aria-expanded={!!shown[a.id]}
                       onclick={() => (shown[a.id] = !shown[a.id])}
-                      >{shown[a.id] ? t("chat.snippetHide") : t("chat.snippetShow")}</button
                     >
+                      {shown[a.id] ? t("chat.snippetHide") : t("chat.snippetShow")}
+                    </button>
                   {/if}
                 </div>
                 {#if shown[a.id]}<SnippetView {a} />{/if}
@@ -267,24 +268,30 @@
             type="button"
             aria-label={t("chat.react")}
             use:tooltip={t("chat.react")}
-            onclick={() => (picker = !picker)}><SmilePlus size={16} strokeWidth={1.75} /></button
+            onclick={() => (picker = !picker)}
           >
+            <SmilePlus size={16} strokeWidth={1.75} />
+          </button>
         {/if}
         {#if canReply}
           <button
             type="button"
             aria-label={t("chat.reply")}
             use:tooltip={t("chat.reply")}
-            onclick={() => onReply(m)}><Reply size={16} strokeWidth={1.75} /></button
+            onclick={() => onReply(m)}
           >
+            <Reply size={16} strokeWidth={1.75} />
+          </button>
         {/if}
         {#if mine}
           <button
             type="button"
             aria-label={t("chat.edit")}
             use:tooltip={t("chat.edit")}
-            onclick={() => onEdit(m)}><Pencil size={16} strokeWidth={1.75} /></button
+            onclick={() => onEdit(m)}
           >
+            <Pencil size={16} strokeWidth={1.75} />
+          </button>
         {/if}
       </div>
     {/if}

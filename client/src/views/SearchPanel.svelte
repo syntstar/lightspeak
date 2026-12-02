@@ -161,10 +161,10 @@
                 <span class="text"><Markdown nodes={parse(m.content)} mention={mentionName} /></span>
               {/if}
               {#if m.attachments?.length}
-                <span class="files"
-                  ><Paperclip size={12} strokeWidth={2} />
-                  {m.attachments.map((a) => a.filename).join(", ")}</span
-                >
+                <span class="files">
+                  <Paperclip size={12} strokeWidth={2} />
+                  {m.attachments.map((a) => a.filename).join(", ")}
+                </span>
               {/if}
             </article>
           </li>

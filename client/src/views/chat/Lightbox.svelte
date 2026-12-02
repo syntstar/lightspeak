@@ -24,11 +24,12 @@
   </div>
   <div class="bar">
     <span class="name">{name}</span>
-    <a href={src} download={name} aria-label={t("chat.download")}><Download size={18} strokeWidth={1.75} /></a
-    >
-    <button type="button" aria-label={t("common.close")} onclick={() => dlg?.close()}
-      ><X size={18} strokeWidth={1.75} /></button
-    >
+    <a href={src} download={name} aria-label={t("chat.download")}>
+      <Download size={18} strokeWidth={1.75} />
+    </a>
+    <button type="button" aria-label={t("common.close")} onclick={() => dlg?.close()}>
+      <X size={18} strokeWidth={1.75} />
+    </button>
   </div>
 </dialog>
 

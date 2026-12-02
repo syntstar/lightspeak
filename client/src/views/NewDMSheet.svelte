@@ -78,9 +78,9 @@
         >
           <Avatar name={u.displayName} id={u.id} src={u.avatarUrl && api.url(u.avatarUrl)} size={28} />
           <span class="dn">{u.displayName} <span class="un">@{u.username}</span></span>
-          <span class="box"
-            >{#if on}<Check size={13} strokeWidth={2.5} />{/if}</span
-          >
+          <span class="box">
+            {#if on}<Check size={13} strokeWidth={2.5} />{/if}
+          </span>
         </button>
       </li>
     {:else}

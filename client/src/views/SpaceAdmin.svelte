@@ -474,9 +474,9 @@
             aria-label={t("invite.link")}
             onfocus={(e) => e.currentTarget.select()}
           />
-          <Button onclick={() => void copy(inviteUrl(created!))}
-            ><Copy size={14} strokeWidth={1.75} />{t("invite.copy")}</Button
-          >
+          <Button onclick={() => void copy(inviteUrl(created!))}>
+            <Copy size={14} strokeWidth={1.75} />{t("invite.copy")}
+          </Button>
         </div>
       {/if}
       <h3 class="gh">{t("invite.active")}</h3>
@@ -487,12 +487,12 @@
               <span class="mono selectable">{i.code}</span>
               <small>{inviteMeta(i)}</small>
             </span>
-            <IconButton label={t("invite.copy")} onclick={() => void copy(inviteUrl(i))}
-              ><Copy size={15} strokeWidth={1.75} /></IconButton
-            >
-            <IconButton label={t("invite.revoke")} onclick={() => void revoke(s.spaceId, i.code)}
-              ><X size={16} strokeWidth={1.75} /></IconButton
-            >
+            <IconButton label={t("invite.copy")} onclick={() => void copy(inviteUrl(i))}>
+              <Copy size={15} strokeWidth={1.75} />
+            </IconButton>
+            <IconButton label={t("invite.revoke")} onclick={() => void revoke(s.spaceId, i.code)}>
+              <X size={16} strokeWidth={1.75} />
+            </IconButton>
           </div>
         {:else}
           <p class="empty">{t("invite.none")}</p>
@@ -611,9 +611,9 @@
       {#if tab === "general" && (canSpace || ownerLevel)}
         <form class="row-form" onsubmit={(e) => void saveName(s.spaceId, e)}>
           <TextField label={t("space.name")} bind:value={spName} maxlength={64} />
-          <Button type="submit" busy={nameBusy} disabled={!spName.trim() || spName.trim() === space.name}
-            >{t("common.save")}</Button
-          >
+          <Button type="submit" busy={nameBusy} disabled={!spName.trim() || spName.trim() === space.name}>
+            {t("common.save")}
+          </Button>
         </form>
         <div class="icon-row">
           <Avatar name={space.name} id={space.id} src={space.iconUrl && api.url(space.iconUrl)} size={48} />
@@ -626,9 +626,9 @@
             />
           </label>
           {#if space.iconUrl}
-            <Button variant="plain" busy={iconBusy} onclick={() => void removeIcon(s.spaceId)}
-              >{t("spaceSettings.iconRemove")}</Button
-            >
+            <Button variant="plain" busy={iconBusy} onclick={() => void removeIcon(s.spaceId)}>
+              {t("spaceSettings.iconRemove")}
+            </Button>
           {/if}
         </div>
         {#if ownerLevel}
@@ -640,9 +640,9 @@
           <form class="danger-zone" onsubmit={(e) => void deleteSpace(s.spaceId, e)}>
             <p class="hint">{t("spaceSettings.deleteHint", { name: space.name })}</p>
             <TextField label={t("spaceSettings.deleteName")} bind:value={confirmName} maxlength={64} />
-            <Button variant="danger" type="submit" busy={deleteBusy} disabled={confirmName !== space.name}
-              >{t("spaceSettings.delete")}</Button
-            >
+            <Button variant="danger" type="submit" busy={deleteBusy} disabled={confirmName !== space.name}>
+              {t("spaceSettings.delete")}
+            </Button>
           </form>
         {/if}
       {:else if tab === "roles"}
@@ -661,10 +661,9 @@
               />
               <span class="two">
                 {u?.displayName ?? "?"}
-                <small
-                  >{memberLabel(s.spaceId, m.userId, m.roleIds ?? [], !!m.serverAdmin) ||
-                    t("members.member")}</small
-                >
+                <small>
+                  {memberLabel(s.spaceId, m.userId, m.roleIds ?? [], !!m.serverAdmin) || t("members.member")}
+                </small>
               </span>
               {#if items.length}
                 <IconButton
@@ -673,8 +672,10 @@
                     openMenu(
                       e,
                       items.filter((x) => !("separator" in x)),
-                    )}><Ellipsis size={16} strokeWidth={1.75} /></IconButton
+                    )}
                 >
+                  <Ellipsis size={16} strokeWidth={1.75} />
+                </IconButton>
               {/if}
             </div>
           {/each}
@@ -693,9 +694,9 @@
                 {b.user.displayName}
                 <small>{fmtDate(b.createdAt)}</small>
               </span>
-              <Button variant="plain" onclick={() => void unban(s.spaceId, b.user.id)}
-                >{t("spaceSettings.unban")}</Button
-              >
+              <Button variant="plain" onclick={() => void unban(s.spaceId, b.user.id)}>
+                {t("spaceSettings.unban")}
+              </Button>
             </div>
           {:else}
             <p class="empty">{t("spaceSettings.noBans")}</p>
@@ -706,14 +707,14 @@
     {#snippet footer()}
       {#if s.kind === "channel"}
         <Button onclick={done}>{t("common.cancel")}</Button>
-        <Button variant="primary" type="submit" form="channel-form" busy={chBusy} disabled={!chName.trim()}
-          >{s.channel ? t("common.save") : t("common.create")}</Button
-        >
+        <Button variant="primary" type="submit" form="channel-form" busy={chBusy} disabled={!chName.trim()}>
+          {s.channel ? t("common.save") : t("common.create")}
+        </Button>
       {:else if s.kind === "invite"}
         <Button onclick={done}>{t("common.close")}</Button>
-        <Button variant="primary" busy={inviteBusy} onclick={() => void createInvite(s.spaceId)}
-          >{created ? t("invite.createAnother") : t("invite.create")}</Button
-        >
+        <Button variant="primary" busy={inviteBusy} onclick={() => void createInvite(s.spaceId)}>
+          {created ? t("invite.createAnother") : t("invite.create")}
+        </Button>
       {:else}
         <Button variant="primary" onclick={done}>{t("common.done")}</Button>
       {/if}

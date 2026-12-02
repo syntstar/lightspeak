@@ -131,8 +131,9 @@
       <Button
         variant="plain"
         onclick={() => app.removeRelation(r.userId).catch((e: unknown) => toast(terr(errorCode(e)), "error"))}
-        >{t("user.unblock")}</Button
       >
+        {t("user.unblock")}
+      </Button>
     </div>
   {:else}
     <div class="row"><small>{t("privacy.noneBlocked")}</small></div>

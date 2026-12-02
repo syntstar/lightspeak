@@ -46,8 +46,10 @@
       onclick={() => {
         onpick(e);
         onclose();
-      }}>{e}</button
+      }}
     >
+      {e}
+    </button>
   {/each}
 </div>
 
