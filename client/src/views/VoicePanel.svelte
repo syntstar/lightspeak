@@ -117,8 +117,10 @@
           {#if voice.encrypted}<span
               class="lock"
               title={t("voice.encrypted")}
-              aria-label={t("voice.encrypted")}><Lock size={11} strokeWidth={2.25} /></span
-            >{/if}
+              aria-label={t("voice.encrypted")}
+            >
+              <Lock size={11} strokeWidth={2.25} />
+            </span>{/if}
           <span class="nm">{where}</span>
         </button>
       </div>
@@ -127,9 +129,9 @@
       </IconButton>
     </div>
     {#if voice.playbackBlocked}
-      <button type="button" class="hint warn unlock" onclick={() => void voice.resumeAudio()}
-        ><VolumeX size={12} strokeWidth={2} />{t("voice.playbackBlocked")}</button
-      >
+      <button type="button" class="hint warn unlock" onclick={() => void voice.resumeAudio()}>
+        <VolumeX size={12} strokeWidth={2} />{t("voice.playbackBlocked")}
+      </button>
     {:else if voice.healing}
       <p class="hint warn" role="status"><ShieldAlert size={12} strokeWidth={2} />{t("voice.healing")}</p>
     {/if}
@@ -157,9 +159,9 @@
             <span class="live">LIVE</span>
             <span class="sr-only">{t("stream.youStream")}</span>
             <span class="nm" title={liveSource}>{liveSource}</span>
-            <span class="eye" aria-label={t("stream.viewers", { count: viewers.length })}
-              ><Eye size={12} strokeWidth={2} />{viewers.length}</span
-            >
+            <span class="eye" aria-label={t("stream.viewers", { count: viewers.length })}>
+              <Eye size={12} strokeWidth={2} />{viewers.length}
+            </span>
           </button>
           <IconButton
             label={t("stream.switchSource")}
@@ -195,11 +197,11 @@
       {#if stream.own && inTauri && stream.own.cfg.audio}
         <button type="button" class="sound" class:warn={stream.own.silent} onclick={pickSound}>
           {#if stream.own.silent || !stream.own.audio}<VolumeX size={12} strokeWidth={2} />{/if}
-          <span class="nm"
-            >{stream.own.silent
+          <span class="nm">
+            {stream.own.silent
               ? t("stream.silentHint", { app: stream.own.audio?.processName ?? "?" })
-              : soundFrom}</span
-          >
+              : soundFrom}
+          </span>
         </button>
       {/if}
     {/if}

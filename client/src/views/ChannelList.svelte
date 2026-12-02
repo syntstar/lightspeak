@@ -302,11 +302,13 @@
     <span class="name">{c.name}</span>
     {#if c.spaceId && modeOf(c) !== "away" && restrictedForAll(c, P.view)}<span
         class="lock"
-        aria-hidden="true"><EyeOff size={12} strokeWidth={2} /></span
-      >{/if}
-    {#if c.kind === "voice" && c.spaceId && !channelRights(c).connect}<span class="lock"
-        ><Lock size={12} strokeWidth={2} /></span
-      >{/if}
+        aria-hidden="true"
+      >
+        <EyeOff size={12} strokeWidth={2} />
+      </span>{/if}
+    {#if c.kind === "voice" && c.spaceId && !channelRights(c).connect}<span class="lock">
+        <Lock size={12} strokeWidth={2} />
+      </span>{/if}
     <Badge count={mentions} />
   </button>
   {#if c.kind === "voice"}
@@ -348,8 +350,10 @@
             onclick={() =>
               voice.stream.isWatching(v.userId)
                 ? voice.stream.open(v.userId)
-                : void voice.stream.watch(v.userId)}>LIVE</button
+                : void voice.stream.watch(v.userId)}
           >
+            LIVE
+          </button>
         {/if}
       </div>
     {/each}
@@ -396,11 +400,11 @@
           size={28}
           status={peer ? app.status(peer.id) : undefined}
         />
-        <span class="name"
-          >{app.channelTitle(c)}{#if c.kind === "group_dm"}<span class="sub"
-              >{tp("dm.members", c.memberIds?.length ?? 0)}</span
-            >{/if}</span
-        >
+        <span class="name">
+          {app.channelTitle(c)}{#if c.kind === "group_dm"}<span class="sub">
+              {tp("dm.members", c.memberIds?.length ?? 0)}
+            </span>{/if}
+        </span>
         <Badge count={app.mentions(c)} />
       </button>
     {:else}

@@ -469,8 +469,10 @@
           if (editing) text = drafts.get(channel.id) ?? "";
           editing = null;
           replyTo = null;
-        }}><X size={14} strokeWidth={2} /></button
+        }}
       >
+        <X size={14} strokeWidth={2} />
+      </button>
     </div>
   {/if}
   {#if files.length}
@@ -479,17 +481,13 @@
         <div class="chip" class:err={f.error}>
           <FileIcon size={16} strokeWidth={1.5} />
           <span class="fn">{f.file.name}</span>
-          <span class="meta"
-            >{f.error
-              ? terr(f.error)
-              : f.att
-                ? formatBytes(f.file.size)
-                : `${Math.round(f.progress * 100)} %`}</span
-          >
+          <span class="meta">
+            {f.error ? terr(f.error) : f.att ? formatBytes(f.file.size) : `${Math.round(f.progress * 100)} %`}
+          </span>
           {#if !f.att && !f.error}<span class="bar" style:width="{f.progress * 100}%"></span>{/if}
-          <button type="button" aria-label={t("common.delete")} onclick={() => removeFile(f)}
-            ><X size={12} strokeWidth={2} /></button
-          >
+          <button type="button" aria-label={t("common.delete")} onclick={() => removeFile(f)}>
+            <X size={12} strokeWidth={2} />
+          </button>
         </div>
       {/each}
     </div>
@@ -514,8 +512,10 @@
           class="ib"
           aria-label={t("chat.attach")}
           onclick={() => picker?.click()}
-          disabled={!!editing}><Plus size={18} strokeWidth={1.75} /></button
+          disabled={!!editing}
         >
+          <Plus size={18} strokeWidth={1.75} />
+        </button>
         <input
           bind:this={picker}
           type="file"
@@ -543,9 +543,9 @@
         onclick={updateMention}
         onpaste={paste}></textarea>
       <div class="emo">
-        <button type="button" class="ib" aria-label={t("chat.emoji")} onclick={() => (emoji = !emoji)}
-          ><SmilePlus size={18} strokeWidth={1.75} /></button
-        >
+        <button type="button" class="ib" aria-label={t("chat.emoji")} onclick={() => (emoji = !emoji)}>
+          <SmilePlus size={18} strokeWidth={1.75} />
+        </button>
         {#if emoji}
           <div class="emo-pop">
             <EmojiPicker

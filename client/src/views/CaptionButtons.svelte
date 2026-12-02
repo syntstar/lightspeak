@@ -31,21 +31,27 @@
       type="button"
       aria-label={t("window.minimize")}
       tabindex="-1"
-      onclick={() => void win().minimize()}>&#xE921;</button
+      onclick={() => void win().minimize()}
     >
+      &#xE921;
+    </button>
     <button
       type="button"
       aria-label={maximized ? t("window.restore") : t("window.maximize")}
       tabindex="-1"
-      onclick={() => void win().toggleMaximize()}>{maximized ? GLYPH_RESTORE : GLYPH_MAXIMIZE}</button
+      onclick={() => void win().toggleMaximize()}
     >
+      {maximized ? GLYPH_RESTORE : GLYPH_MAXIMIZE}
+    </button>
     <button
       type="button"
       class="close"
       aria-label={t("window.close")}
       tabindex="-1"
-      onclick={() => void win().close()}>&#xE8BB;</button
+      onclick={() => void win().close()}
     >
+      &#xE8BB;
+    </button>
   </div>
 {/if}
 

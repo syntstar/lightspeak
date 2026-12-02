@@ -129,24 +129,26 @@
         <Button
           variant="primary"
           busy={updater.status === "installing"}
-          onclick={() => void updater.install()}>{t("app.updateNow")}</Button
+          onclick={() => void updater.install()}
         >
+          {t("app.updateNow")}
+        </Button>
       {/if}
     </div>
   {:else if updater.bannerVisible || updater.status === "installing"}
     <div class="update optional" role="status">
-      <span
-        >{updater.status === "ready"
+      <span>
+        {updater.status === "ready"
           ? t("app.updateReady", { version: updater.info?.version ?? "" })
-          : t("app.updateAvailable", { version: updater.info?.version ?? "" })}</span
-      >
-      <Button variant="primary" busy={updater.status === "installing"} onclick={() => void updater.install()}
-        >{updater.status === "ready" ? t("app.updateRestart") : t("app.updateNow")}</Button
-      >
+          : t("app.updateAvailable", { version: updater.info?.version ?? "" })}
+      </span>
+      <Button variant="primary" busy={updater.status === "installing"} onclick={() => void updater.install()}>
+        {updater.status === "ready" ? t("app.updateRestart") : t("app.updateNow")}
+      </Button>
       {#if updater.status !== "installing"}
-        <Button variant="plain" onclick={() => (updater.dismissed = updater.info?.version ?? null)}
-          >{t("app.updateLater")}</Button
-        >
+        <Button variant="plain" onclick={() => (updater.dismissed = updater.info?.version ?? null)}>
+          {t("app.updateLater")}
+        </Button>
       {/if}
     </div>
   {/if}
@@ -167,9 +169,9 @@
   {/if}
   {#snippet footer()}
     <Button onclick={() => (switchOpen = false)}>{t("common.cancel")}</Button>
-    <Button variant="primary" disabled={!switchTo?.info} onclick={() => void confirmSwitch()}
-      >{t("server.switchConfirm")}</Button
-    >
+    <Button variant="primary" disabled={!switchTo?.info} onclick={() => void confirmSwitch()}>
+      {t("server.switchConfirm")}
+    </Button>
   {/snippet}
 </Sheet>
 <ContextMenuHost />

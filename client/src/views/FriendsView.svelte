@@ -94,9 +94,9 @@
         spellcheck="false"
         maxlength="32"
       />
-      <Button variant="primary" type="submit" busy={adding} disabled={!username.trim()}
-        >{t("friends.sendRequest")}</Button
-      >
+      <Button variant="primary" type="submit" busy={adding} disabled={!username.trim()}>
+        {t("friends.sendRequest")}
+      </Button>
     </div>
     {#if addMsg}<p class="msg" class:ok={addMsg.ok} role="status">{addMsg.text}</p>{/if}
   </form>
@@ -153,9 +153,9 @@
               <X size={16} strokeWidth={2} />
             </IconButton>
           {:else}
-            <Button variant="plain" onclick={() => act(app.removeRelation(r.userId))}
-              >{t("user.unblock")}</Button
-            >
+            <Button variant="plain" onclick={() => act(app.removeRelation(r.userId))}>
+              {t("user.unblock")}
+            </Button>
           {/if}
           <IconButton label={t("common.more")} onclick={(e) => openMenu(e, userMenuItems(r.userId))}>
             <MoreHorizontal size={16} strokeWidth={1.75} />

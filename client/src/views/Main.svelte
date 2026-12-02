@@ -178,15 +178,15 @@
         <span class="ch-icon"><UsersRound size={18} strokeWidth={1.75} /></span>
         <h1 data-tauri-drag-region>{t("nav.friends")}</h1>
       {:else if ch}
-        <span class="ch-icon"
-          >{#if isDM}<AtSign size={18} strokeWidth={1.75} />{:else if ch.icon}{@const Icon = channelIcon(
+        <span class="ch-icon">
+          {#if isDM}<AtSign size={18} strokeWidth={1.75} />{:else if ch.icon}{@const Icon = channelIcon(
               "text",
               ch.icon,
             )}<Icon size={18} strokeWidth={1.75} />{:else if restrictedForAll(ch, P.send)}<Megaphone
               size={18}
               strokeWidth={1.75}
-            />{:else}<Hash size={18} strokeWidth={1.75} />{/if}</span
-        >
+            />{:else}<Hash size={18} strokeWidth={1.75} />{/if}
+        </span>
         <h1 data-tauri-drag-region>{app.channelTitle(ch)}</h1>
         {#if ch.topic}<span class="topic" data-tauri-drag-region>{ch.topic}</span>{/if}
       {/if}
@@ -268,9 +268,9 @@
           {#if blockedPeer}<div class="blocked-note" role="status">{t("dm.blockedNote")}</div>{/if}
           {#if strangerPeer}<div class="blocked-note" role="status">
               {peerRel === "pending_out" ? t("dm.pendingNote") : t("dm.notFriendsNote")}
-              {#if peerRel === "pending_in" || !peerRel}<Button onclick={() => void befriendPeer()}
-                  >{peerRel === "pending_in" ? t("friends.accept") : t("user.addFriend")}</Button
-                >{/if}
+              {#if peerRel === "pending_in" || !peerRel}<Button onclick={() => void befriendPeer()}>
+                  {peerRel === "pending_in" ? t("friends.accept") : t("user.addFriend")}
+                </Button>{/if}
             </div>{/if}
           {#if isDM}<CallBar channel={ch} />{/if}
           {#key ch.id}<ChatView channel={ch} />{/key}

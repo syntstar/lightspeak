@@ -114,9 +114,9 @@
   </form>
   {#snippet footer()}
     <Button onclick={() => (create = false)}>{t("common.cancel")}</Button>
-    <Button variant="primary" type="submit" form="create-space" {busy} disabled={!name.trim()}
-      >{t("common.create")}</Button
-    >
+    <Button variant="primary" type="submit" form="create-space" {busy} disabled={!name.trim()}>
+      {t("common.create")}
+    </Button>
   {/snippet}
 </Sheet>
 

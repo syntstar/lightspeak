@@ -48,9 +48,9 @@
       onerror={() => (failed = true)}
     />
   {:else}
-    <span class="fb" style:background="hsl({hue} 55% 48%)" style:font-size="{Math.round(size * 0.4)}px"
-      >{initials}</span
-    >
+    <span class="fb" style:background="hsl({hue} 55% 48%)" style:font-size="{Math.round(size * 0.4)}px">
+      {initials}
+    </span>
   {/if}
   {#if status && status !== "invisible"}
     <span class="dot {status}" style:width="{dot}px" style:height="{dot}px"></span>

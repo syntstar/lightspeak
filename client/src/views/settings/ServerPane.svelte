@@ -96,30 +96,30 @@
           <Avatar name={sp.name} id={sp.id} src={sp.iconUrl && api.url(sp.iconUrl)} size={28} />
           <span class="two">
             {sp.name}
-            <small
-              >{t("server.ownerLine", {
+            <small>
+              {t("server.ownerLine", {
                 owner: sp.ownerId === app.me?.id ? t("members.you") : (sp.owner?.displayName ?? "?"),
                 members: tp("server.members", sp.memberCount),
-              })}</small
-            >
+              })}
+            </small>
           </span>
         </span>
         <span class="actions">
           {#if sp.member}
             <Button variant="plain" onclick={() => open(sp)}>{t("server.open")}</Button>
           {:else}
-            <Button variant="plain" busy={busy === sp.id} onclick={() => void join(sp)}
-              >{t("server.join")}</Button
-            >
+            <Button variant="plain" busy={busy === sp.id} onclick={() => void join(sp)}>
+              {t("server.join")}
+            </Button>
           {/if}
           {#if sp.ownerId !== app.me?.id}
-            <Button variant="plain" busy={busy === sp.id} onclick={() => takeOver(sp)}
-              >{t("server.takeOver")}</Button
-            >
+            <Button variant="plain" busy={busy === sp.id} onclick={() => takeOver(sp)}>
+              {t("server.takeOver")}
+            </Button>
           {/if}
-          <Button variant="plain" aria-expanded={deleting === sp.id} onclick={() => askDelete(sp)}
-            ><span class="danger">{t("server.delete")}</span></Button
-          >
+          <Button variant="plain" aria-expanded={deleting === sp.id} onclick={() => askDelete(sp)}>
+            <span class="danger">{t("server.delete")}</span>
+          </Button>
         </span>
       </div>
       {#if deleting === sp.id}
@@ -132,9 +132,9 @@
               maxlength={64}
               autofocus
             />
-            <Button variant="danger" type="submit" busy={busy === sp.id} disabled={confirmName !== sp.name}
-              >{t("spaceSettings.delete")}</Button
-            >
+            <Button variant="danger" type="submit" busy={busy === sp.id} disabled={confirmName !== sp.name}>
+              {t("spaceSettings.delete")}
+            </Button>
           </span>
         </form>
       {/if}

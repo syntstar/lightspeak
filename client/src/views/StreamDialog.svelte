@@ -125,9 +125,9 @@
         </span>
         <span class="names">
           <span class="nm" title={srcName}>{srcName}</span>
-          {#if src.app && src.title && src.app.toLowerCase() !== src.title.toLowerCase()}<small
-              >{src.app}</small
-            >{/if}
+          {#if src.app && src.title && src.app.toLowerCase() !== src.title.toLowerCase()}<small>
+              {src.app}
+            </small>{/if}
         </span>
         <Button busy={stream.busy} onclick={() => void stream.pick()}>{t("stream.change")}</Button>
       </div>
@@ -179,9 +179,9 @@
     {#if live}
       <Button variant="primary" onclick={() => void apply()}>{t("stream.apply")}</Button>
     {:else}
-      <Button variant="primary" disabled={!src || stream.busy} onclick={() => void go()}
-        >{t("stream.start")}</Button
-      >
+      <Button variant="primary" disabled={!src || stream.busy} onclick={() => void go()}>
+        {t("stream.start")}
+      </Button>
     {/if}
   {/snippet}
 </Sheet>

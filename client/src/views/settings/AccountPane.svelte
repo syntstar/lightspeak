@@ -253,9 +253,9 @@
         onchange={pickAvatar}
       />
       {#if app.me.avatarUrl}
-        <Button variant="plain" disabled={avatarBusy} onclick={removeAvatar}
-          >{t("account.avatarRemove")}</Button
-        >
+        <Button variant="plain" disabled={avatarBusy} onclick={removeAvatar}>
+          {t("account.avatarRemove")}
+        </Button>
       {/if}
       <Button busy={avatarBusy} onclick={() => fileInput?.click()}>{t("account.avatarChange")}</Button>
     </div>
@@ -288,11 +288,13 @@
           displayName = app.me?.displayName ?? "";
           username = app.me?.username ?? "";
           profileError = null;
-        }}>{t("common.cancel")}</Button
+        }}
       >
-      <Button type="submit" variant="primary" busy={savingProfile} disabled={!dirty || !displayName.trim()}
-        >{t("common.save")}</Button
-      >
+        {t("common.cancel")}
+      </Button>
+      <Button type="submit" variant="primary" busy={savingProfile} disabled={!dirty || !displayName.trim()}>
+        {t("common.save")}
+      </Button>
     </div>
   </form>
 
@@ -300,17 +302,19 @@
     <div class="row">
       <span class="two">
         {t("settings.server")}
-        <small class="selectable"
-          >{prefs.servers[app.server]?.name || serverHost(app.server)} · {serverHost(app.server)}</small
-        >
+        <small class="selectable">
+          {prefs.servers[app.server]?.name || serverHost(app.server)} · {serverHost(app.server)}
+        </small>
       </span>
       {#if !isWeb}
         <Button
           onclick={() => {
             app.settingsOpen = false;
             void app.switchServer();
-          }}>{t("server.switch")}</Button
+          }}
         >
+          {t("server.switch")}
+        </Button>
       {/if}
     </div>
     {#if app.me.guest}
@@ -362,9 +366,9 @@
             </small>
           </span>
           {#if !s.current}
-            <Button busy={revoking === s.id} disabled={revoking !== null} onclick={() => void revoke(s.id)}
-              >{t("account.revoke")}</Button
-            >
+            <Button busy={revoking === s.id} disabled={revoking !== null} onclick={() => void revoke(s.id)}>
+              {t("account.revoke")}
+            </Button>
           {/if}
         </div>
       {/each}
@@ -375,8 +379,10 @@
             variant="danger"
             busy={revoking === "others"}
             disabled={revoking !== null}
-            onclick={revokeOthers}>{t("account.revokeOthers")}</Button
+            onclick={revokeOthers}
           >
+            {t("account.revokeOthers")}
+          </Button>
         </div>
       {/if}
     {/if}
@@ -419,8 +425,10 @@
         form="del-form"
         variant="danger"
         busy={delBusy}
-        disabled={!!owned.length || !delPw}>{t("account.deleteConfirm")}</Button
+        disabled={!!owned.length || !delPw}
       >
+        {t("account.deleteConfirm")}
+      </Button>
     {/snippet}
   </Sheet>
 
@@ -459,8 +467,10 @@
         form="pw-form"
         variant="primary"
         busy={pwBusy}
-        disabled={!pwOld || pwNew.length < 10 || !pwRepeat}>{t("account.pwChange")}</Button
+        disabled={!pwOld || pwNew.length < 10 || !pwRepeat}
       >
+        {t("account.pwChange")}
+      </Button>
     {/snippet}
   </Sheet>
 {/if}

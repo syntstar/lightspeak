@@ -185,8 +185,10 @@
           onclick={() => {
             messages.invalidate();
             void messages.open(channel.id);
-          }}>{t("common.retry")}</Button
+          }}
         >
+          {t("common.retry")}
+        </Button>
       </div>
     {/if}
     {#each shown as m, i (m.nonce && m.pending ? m.nonce : m.id)}

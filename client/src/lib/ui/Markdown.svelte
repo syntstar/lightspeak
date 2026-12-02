@@ -10,16 +10,17 @@
 </script>
 
 {#each nodes as n, i (i)}
-  {#if n.t === "text"}{n.v}{:else if n.t === "br"}<br />{:else if n.t === "b"}<strong
-      ><Self nodes={n.c} {mention} /></strong
-    >{:else if n.t === "i"}<em><Self nodes={n.c} {mention} /></em>{:else if n.t === "s"}<s
-      ><Self nodes={n.c} {mention} /></s
-    >{:else if n.t === "spoiler"}<button
+  {#if n.t === "text"}{n.v}{:else if n.t === "br"}<br />{:else if n.t === "b"}<strong>
+      <Self nodes={n.c} {mention} />
+    </strong>{:else if n.t === "i"}<em><Self nodes={n.c} {mention} /></em>{:else if n.t === "s"}<s>
+      <Self nodes={n.c} {mention} />
+    </s>{:else if n.t === "spoiler"}<button
       type="button"
       class="spoiler"
       onclick={(e) => (e.currentTarget as HTMLElement).classList.add("shown")}
-      ><Self nodes={n.c} {mention} /></button
-    >{:else if n.t === "code"}<code>{n.v}</code>{:else if n.t === "pre"}<CodeBlock
+    >
+      <Self nodes={n.c} {mention} />
+    </button>{:else if n.t === "code"}<code>{n.v}</code>{:else if n.t === "pre"}<CodeBlock
       code={n.v}
       lang={n.lang}
     />{:else if n.t === "quote"}<blockquote>
@@ -31,9 +32,12 @@
       onclick={(e) => {
         e.preventDefault();
         openLink(n.href);
-      }}><Self nodes={n.c} {mention} /></a
-    >{:else if n.t === "mention"}<span class="mention">@{mention(n.id)}</span
-    >{:else if n.t === "everyone"}<span class="mention">@everyone</span>{/if}
+      }}
+    >
+      <Self nodes={n.c} {mention} />
+    </a>{:else if n.t === "mention"}<span class="mention">
+      @{mention(n.id)}
+    </span>{:else if n.t === "everyone"}<span class="mention">@everyone</span>{/if}
 {/each}
 
 <style>
