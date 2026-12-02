@@ -3,11 +3,18 @@ import { describe, expect, it } from "vitest";
 import worker from "../../../node_modules/livekit-client/dist/livekit-client.e2ee.worker.mjs?raw";
 import { patchE2eeWorker } from "./e2eePpsPatch";
 
-/** The patched bundle's parseRbsp + injected helper, as a callable function. */
+/**
+ * The bundle's parseRbsp + parseH264IdrPpsId as a callable function – our
+ * injected helper, or upstream's once livekit ships the fix (it reads the NALU
+ * type through two small bundle helpers, stubbed here as in the spec).
+ */
 function helper(code: string): (b: Uint8Array) => number | null {
   const rbsp = /function parseRbsp\(stream\) \{[\s\S]*?\n\}\n/.exec(code)![0];
-  const inj = /\nconst MAX_PPS_ID_ENCRYPT_ATTEMPTS[\s\S]*?\n\}\n/.exec(code)![0];
-  return new Function(`${rbsp}${inj}; return parseH264IdrPpsId;`)() as (b: Uint8Array) => number | null;
+  const fn = /function parseH264IdrPpsId\(nalu\) \{[\s\S]*?\n\}\n/.exec(code)![0];
+  const stubs = "const H264NALUType = { SLICE_IDR: 5 }; const parseH264NALUType = (b) => b & 0x1f;";
+  return new Function(`${stubs}${rbsp}${fn}; return parseH264IdrPpsId;`)() as (
+    b: Uint8Array,
+  ) => number | null;
 }
 
 describe("patchE2eeWorker", () => {

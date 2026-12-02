@@ -8,11 +8,12 @@
 // every IDR is a coin toss. Lost keyframes stall the stream for seconds after
 // layer switches and rejoins (livekit client-sdk-js #2180).
 //
-// Upstream fix #2181 (merged, not yet released): encrypt the IDR again with a
-// fresh IV until the sent bits still read as the true PPS id. The receiver
-// takes the IV from the frame trailer, so the wire format is unchanged and
-// only the sender needs the patch. This file ports that fix to the shipped
-// worker bundle. Once livekit ships it, the patch steps aside by itself.
+// Upstream fix #2181: encrypt the IDR again with a fresh IV until the sent
+// bits still read as the true PPS id. The receiver takes the IV from the frame
+// trailer, so the wire format is unchanged and only the sender needs the
+// patch. This file ports that fix to older worker bundles. livekit-client
+// 2.25 ships it, so the patch steps aside there (MARKER found); it can be
+// removed once no build can resolve an older livekit-client.
 
 const MARKER = "parseH264IdrPpsId";
 
